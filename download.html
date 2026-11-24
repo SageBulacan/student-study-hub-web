@@ -93,6 +93,8 @@
   .btn.outline { background: #fff; color: var(--blue); border: 1.5px solid #cdd9f2; }
   .btn.outline:hover { background: var(--soft); }
 
+  .hint { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #e8f0ff; color: var(--blue-dark); font-size: 14px; font-weight: 600; }
+  ol.steps a { color: var(--blue); font-weight: 600; }
   ol.steps { margin: 20px 0 0; padding-left: 0; list-style: none; counter-reset: s; }
   ol.steps li {
     counter-increment: s; position: relative; padding-left: 34px; margin: 0 0 12px;
@@ -191,7 +193,7 @@
         </div>
         <div>
           <h2>iPhone &amp; iPad</h2>
-          <div class="meta">Works in Safari &mdash; no App Store needed</div>
+          <div class="meta">Runs in Google Chrome on your iPhone or iPad</div>
         </div>
       </div>
 
@@ -200,18 +202,21 @@
         Open Sage Study Hub
       </a>
 
+      <p class="hint" id="safariHint" hidden>You are in Safari now. Tap the button to open the app in Chrome.</p>
+
       <ol class="steps">
-        <li>On your iPhone or iPad, tap <b>Open Sage Study Hub</b> above. Use <b>Safari</b> or <b>Chrome</b> &mdash; not the Facebook or Messenger browser.</li>
-        <li>Tap the <b>Share</b> button
+        <li>Install <b>Google Chrome</b> from the App Store if you don&rsquo;t have it yet (<a href="https://apps.apple.com/app/google-chrome/id535886823" target="_top">get Chrome</a>).</li>
+        <li>Tap <b>Open Sage Study Hub</b> above. It opens in <b>Chrome</b>. Do not use Safari, Facebook or Messenger &mdash; the app runs slowly there.</li>
+        <li>In Chrome, tap the <b>Share</b> button
           <svg class="share-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>
-          (the square with an arrow pointing up).</li>
+          in the address bar (the square with an arrow pointing up).</li>
         <li>Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
         <li>Open <b>Sage Study Hub</b> from its new icon on your Home Screen and log in with your <b>Student Number ID</b> and password.</li>
       </ol>
 
       <div class="warn">
         <b>Always open the app from the Home Screen icon</b>, not from a browser tab.
-        Your study data is saved inside that icon on this device, so <b>do not clear Safari&rsquo;s website data</b>.
+        Your study data is saved inside that icon on this device, so <b>do not delete the icon</b> &mdash; deleting it also deletes your flashcards and progress.
       </div>
 
       <p class="note">Updates arrive by themselves. When the app shows <b>Refresh Now</b>, tap it to get the newest version.</p>
@@ -251,6 +256,13 @@
     var el = document.getElementById(mine);
     el.classList.add('highlight');
     if (mine === 'ios') el.parentNode.insertBefore(el, el.parentNode.firstChild); // show it first on iPhone
+  }
+
+  // iPhone/iPad: always open the web app in Google Chrome (it is much faster than Safari).
+  if (isIOS && !/CriOS/.test(ua)) {
+    var appUrl = new URL('./', location.href).href;           // the web app, next to this page
+    document.getElementById('webLink').href = appUrl.replace(/^https:\/\//, 'googlechromes://');
+    document.getElementById('safariHint').hidden = false;
   }
 
   // Fill in the Android version, size and date from the files the release script publishes.
