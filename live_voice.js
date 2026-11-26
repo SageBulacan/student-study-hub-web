@@ -115,7 +115,7 @@
       playHead = 0; // new audio clock: forget the last session's timing
       playing = [];
       await ctx.resume();
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     } catch (e) {
       stop();
       emit('error', 'mic:' + (e && e.name ? e.name : 'Error'));
