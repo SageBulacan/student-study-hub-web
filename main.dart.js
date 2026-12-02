@@ -118764,7 +118764,7 @@ s=1
 break}j=m
 l=t.P.a(B.u.bH(0,A.eT(A.eS(j.e)).bG(0,j.w),null))
 k=A.b2(J.R(l,"latestVersionName"))
-if(k!=null&&!J.e(k,"1.2.73")){q=k
+if(k!=null&&!J.e(k,"1.2.74")){q=k
 s=1
 break}q=null
 s=1
