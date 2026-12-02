@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 64,
-  "latestVersionName": "1.2.64",
+  "latestVersionCode": 73,
+  "latestVersionName": "1.2.73",
   "downloadUrl": "https://sagebulacan.github.io/student-study-hub-web/StudentStudyHub.apk",
-  "releaseNotes": "Bigger word pictures, new Sage Study Hub name and icon, Terms and consent, read-aloud, AI Partner age consent"
+  "releaseNotes": "Mock Interview and voice tips in AI Partner"
 }
